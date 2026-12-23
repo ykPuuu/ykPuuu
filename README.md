@@ -20,7 +20,13 @@ I am learning to build reliable autonomous robots from sensors and state estimat
 
 ## Project portfolio / 项目作品集
 
-This portfolio is being developed incrementally. Each project will include its scope, instructions, test results and limitations. Simulation examples are not flight-tested systems.
+| Repository | Current milestone | Next step |
+| --- | --- | --- |
+| [UAV Autonomous Navigation](https://github.com/ykPuuu/UAV-Autonomous-Navigation) | Offline trajectory evaluation with synthetic data | Recorded data evaluation |
+| [SLAM From Scratch](https://github.com/ykPuuu/SLAM-From-Scratch) | 2D occupancy mapping with known poses | Coordinate transforms & scan matching |
+| [Robotics C++](https://github.com/ykPuuu/Robotics-Cpp) | PID toy simulation and planar geometry | SE(2) and response analysis |
+
+These are AI-assisted learning starters, not independently developed or flight-validated systems. Each repository includes exercises for developing and documenting my own implementation and results.
 
 ## Learning roadmap / 学习路线
 
