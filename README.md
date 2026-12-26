@@ -16,7 +16,7 @@ I am an Electronic Information Science and Technology undergraduate learning rob
 | --- | --- | --- |
 | [Robotics-Cpp](https://github.com/ykPuuu/Robotics-Cpp) | [C++17 PID and `Pose2` library](https://github.com/ykPuuu/Robotics-Cpp/blob/main/include/robotics.hpp), [first-order simulation](https://github.com/ykPuuu/Robotics-Cpp/blob/main/src/main.cpp), [CMake tests](https://github.com/ykPuuu/Robotics-Cpp/blob/main/tests/test.cpp). Includes point transforms, pose composition, and inverse. / PID、二维坐标变换、位姿组合与求逆，以及可运行测试。 | Add a measured response comparison and introduce Eigen with tests. / 对比控制响应，并用测试引入 Eigen。 |
 | [UAV-Autonomous-Navigation](https://github.com/ykPuuu/UAV-Autonomous-Navigation) | [Python trajectory analysis](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/analyze.py) with CSV validation, position RMSE, maximum error, and traveled distance. Includes [synthetic samples](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/samples/synthetic.csv) and [tests](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/test_analyze.py). / 合成轨迹的离线分析与测试。 | Define coordinate frames and timestamp alignment, then evaluate recorded data. / 明确坐标系与时间对齐，再分析记录数据。 |
-| [SLAM-From-Scratch](https://github.com/ykPuuu/SLAM-From-Scratch) | [Learning plan](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/README.md). The repository currently contains documentation only. / 目前仓库只有学习规划文档。 | Implement the first runnable occupancy-grid module and tests. / 实现首个可运行的占据栅格模块与测试。 |
+| [SLAM-From-Scratch](https://github.com/ykPuuu/SLAM-From-Scratch) | [Python occupancy grid](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/slam_from_scratch/occupancy_grid.py), [synthetic demo](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/mapping.py), and [five unit tests](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/tests/test_occupancy_grid.py). / 已知栅格位姿下的射线建图、合成演示与五项测试。 | Add coordinate transforms and metric scan projection. / 增加坐标变换与实际距离投影。 |
 
 ## Reproduce a result / 复现一个结果
 
@@ -31,6 +31,8 @@ ctest --test-dir build -C Release --output-on-failure
 ```
 
 `UAV-Autonomous-Navigation` has a four-sample synthetic trajectory that can be analyzed with `python analyze.py samples/synthetic.csv`. Its [README](https://github.com/ykPuuu/UAV-Autonomous-Navigation#readme) records the input format and synthetic metrics. / 无人机仓库提供四条合成轨迹样本、分析命令和指标说明。
+
+`SLAM-From-Scratch` runs `python mapping.py` and `python -m unittest -v`. On 2026-12-26, the synthetic mapping demo ran and all five Python tests passed on Windows. / SLAM 仓库已能运行合成建图演示，五项 Python 测试通过。
 
 ## Hardware and learning path / 硬件与学习路线
 
