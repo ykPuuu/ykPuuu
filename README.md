@@ -10,29 +10,39 @@ I am an Electronic Information Science and Technology undergraduate learning rob
 - **Perception and navigation / 感知与导航** — 占据栅格、位姿估计、激光 SLAM 与路径规划的分阶段实现。Stepwise work on occupancy mapping, pose estimation, LiDAR SLAM, and planning.
 - **UAV software / 无人机软件** — 轨迹分析、ROS/ROS 2 与 PX4 仿真学习。Trajectory analysis and learning toward ROS/ROS 2 and PX4 simulation.
 
-## Projects / 项目
+## Project / 项目
 
-| Repository / 仓库 | What is available now / 当前可查看的内容 | Next milestone / 下一步 |
-| --- | --- | --- |
-| [Robotics-Cpp](https://github.com/ykPuuu/Robotics-Cpp) | [C++17 PID and `Pose2` library](https://github.com/ykPuuu/Robotics-Cpp/blob/main/include/robotics.hpp), [first-order simulation](https://github.com/ykPuuu/Robotics-Cpp/blob/main/src/main.cpp), [CMake tests](https://github.com/ykPuuu/Robotics-Cpp/blob/main/tests/test.cpp). Includes point transforms, pose composition, and inverse. / PID、二维坐标变换、位姿组合与求逆，以及可运行测试。 | Add a measured response comparison and introduce Eigen with tests. / 对比控制响应，并用测试引入 Eigen。 |
-| [UAV-Autonomous-Navigation](https://github.com/ykPuuu/UAV-Autonomous-Navigation) | [Python trajectory analysis](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/analyze.py) with CSV validation, position RMSE, maximum error, and traveled distance. Includes [synthetic samples](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/samples/synthetic.csv) and [tests](https://github.com/ykPuuu/UAV-Autonomous-Navigation/blob/main/test_analyze.py). / 合成轨迹的离线分析与测试。 | Define coordinate frames and timestamp alignment, then evaluate recorded data. / 明确坐标系与时间对齐，再分析记录数据。 |
-| [SLAM-From-Scratch](https://github.com/ykPuuu/SLAM-From-Scratch) | [Python occupancy grid](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/slam_from_scratch/occupancy_grid.py), [synthetic demo](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/mapping.py), and [five unit tests](https://github.com/ykPuuu/SLAM-From-Scratch/blob/main/tests/test_occupancy_grid.py). / 已知栅格位姿下的射线建图、合成演示与五项测试。 | Add coordinate transforms and metric scan projection. / 增加坐标变换与实际距离投影。 |
+### [wire-approach-uav](https://github.com/ykPuuu/wire-approach-uav)
+
+让无人机自主飞到**不带电**导线的正下方并平稳悬停。避障规划会绕开导线，而这里需要贴近它，所以最后一段的找线与接近单独实现。项目 fork 自 [Diff-Planner](https://github.com/DifferentialRobotics/Diff-Planner)，我新增的部分是 [`line_approach`](https://github.com/ykPuuu/wire-approach-uav/tree/main/src/line_approach) 包。
+
+Fly a UAV to a stable hover directly below a **de-energized** wire. Obstacle-avoidance planners steer around wires, so the final approach needs its own module. The project is a fork of [Diff-Planner](https://github.com/DifferentialRobotics/Diff-Planner). My addition is the [`line_approach`](https://github.com/ykPuuu/wire-approach-uav/tree/main/src/line_approach) package.
+
+| Stage / 阶段 | Status / 状态 |
+| --- | --- |
+| Interface review / 接口核查 | Done / 已完成 |
+| Offline wire detection, C++17 / 离线找线 | Simulation meets the target at 1–4 m, not at 5 m / 仿真 1～4 m 达标，5 m 未达标 |
+| Approach control and closed-loop simulation / 接近控制与闭环仿真 | Next / 下一步 |
+| ROS 1 nodes, full simulation, onboard tests / 在线节点、全流程仿真、上机测试 | Not started / 未开始 |
+
+Detection rate on synthetic sparse Mid-360 scans, target ≥ 95% / 合成 Mid-360 稀疏点云上的识别率，目标不低于 95%：
+
+| Distance to wire / 到导线距离 | 1 m | 2 m | 3 m | 4 m | 5 m |
+| --- | --- | --- | --- | --- | --- |
+| Detection rate / 识别率 | 98.6% | 97.4% | 96.2% | 95.3% | 90.0% |
+
+These are simulation results only. The module has not been tested on real recordings and sends no flight commands. Methods and limits are in the [report](https://github.com/ykPuuu/wire-approach-uav/blob/main/src/line_approach/docs/report.md). / 以上仅为仿真结果，尚未用真实录包验证，模块也不发送飞行指令。方法与限制见[评估报告](https://github.com/ykPuuu/wire-approach-uav/blob/main/src/line_approach/docs/report.md)。
 
 ## Reproduce a result / 复现一个结果
 
-`Robotics-Cpp` uses CMake and CTest. The Windows Release build completed with MSVC 19.44 and CMake 4.3.1 on 2026-12-23, with 1/1 CTest test passing. The toy PID simulation reported a position of `0.985254` at 10 s for a unit-step target. / `Robotics-Cpp` 可通过 CMake 与 CTest 复现。上述数字来自软件仿真。
+On Ubuntu 20.04 with ROS Noetic, without any hardware. The script builds the package, runs four test groups, the synthetic benchmarks, and a synthetic rosbag replay. / 在 Ubuntu 20.04 + ROS Noetic 下运行，无需硬件。脚本会编译模块，并运行四组测试、合成评估和合成录包回放。
 
 ```bash
-git clone https://github.com/ykPuuu/Robotics-Cpp.git
-cd Robotics-Cpp
-cmake -S . -B build
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
+git clone https://github.com/ykPuuu/wire-approach-uav.git
+cd wire-approach-uav/src/line_approach
+source /opt/ros/noetic/setup.bash
+bash tools/verify.sh
 ```
-
-`UAV-Autonomous-Navigation` has a four-sample synthetic trajectory that can be analyzed with `python analyze.py samples/synthetic.csv`. Its [README](https://github.com/ykPuuu/UAV-Autonomous-Navigation#readme) records the input format and synthetic metrics. / 无人机仓库提供四条合成轨迹样本、分析命令和指标说明。
-
-`SLAM-From-Scratch` runs `python mapping.py` and `python -m unittest -v`. On 2026-12-26, the synthetic mapping demo ran and all five Python tests passed on Windows. / SLAM 仓库已能运行合成建图演示，五项 Python 测试通过。
 
 ## Hardware and learning path / 硬件与学习路线
 
@@ -42,4 +52,4 @@ Robot math and C++ → occupancy mapping and estimation → ROS/ROS 2 interfaces
 
 ## Project notes / 项目说明
 
-These repositories are AI-assisted learning projects. I label software experiments and synthetic data explicitly, document code and test entry points, and will credit third-party projects and their licenses when integrating them. Hardware flight results have not been published here. / 这些仓库包含 AI 辅助生成的学习代码。软件实验和合成数据均明确标注，第三方项目集成时将注明来源及许可证。目前主页未发布真机飞行结果。
+My work here is AI-assisted. I label software experiments and synthetic data explicitly, document code and test entry points, and credit third-party projects and their licenses. Hardware flight results have not been published here. / 这里的代码由 AI 辅助编写。软件实验和合成数据均明确标注，第三方项目注明来源及许可证。目前主页未发布真机飞行结果。
